@@ -9,6 +9,9 @@ A complete implementation of the Breeze theme for JavaFX aiming to unify the exp
 # Limitations of this library
 Unfortunately, some advanced details like checkboxes/radiobuttons on popup menus or even x tab button hover could not be rendered by css because of java's limitations thus, the library contains theese asserts as pngs.
 
+# Trying a demo
+Download and run `demo.fxml` to try it out
+
 # Screenshots
 <img src="overview.png" width="80%" alt="BreezeFX Overview">
 <img src="menus.png" width="80%" alt="BreezeFX Popup">

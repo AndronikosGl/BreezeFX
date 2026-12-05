@@ -11,7 +11,7 @@ Unfortunately, some advanced details like checkboxes/radiobuttons on popup menus
 
 # Screenshots
 <img src="overview.png" width="50%" alt="BreezeFX Overview">
-<img src="popup.png" width="50%" alt="BreezeFX Popup">
+<img src="menus.png" width="50%" alt="BreezeFX Popup">
 
 ## License & Attribution
 This project is licensed under the **GNU Lesser General Public License v2.1** (`LGPL-2.1`) — see the [LICENSE](LICENSE) file for details.

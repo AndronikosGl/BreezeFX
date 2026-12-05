@@ -7,7 +7,7 @@ A complete implementation of the Breeze theme for JavaFX aiming to unify the exp
 - It sucessfully themes most of javafx controls as needed.
 
 # Limitations of this library
-Unfortunately, rendering full checkboxes and radio buttons inside popup menu items is not phesable, thus it uses rendered pngs for both dark and light and all 10 color choices from settings.
+Unfortunately, some advanced details like checkboxes/radiobuttons on popup menus or even x tab button hover could not be rendered by css because of java's limitations thus, the library contains theese asserts as pngs.
 
 # Screenshots
 <img src="overview.png" width="50%" alt="BreezeFX Overview">

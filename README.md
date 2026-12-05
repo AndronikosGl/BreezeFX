@@ -11,7 +11,11 @@ Unfortunately, some advanced details like checkboxes/radiobuttons on popup menus
 
 # Trying a demo
 Download and run `demo.fxml` to try it out
-https://github.com/user-attachments/assets/479cb2fa-70cc-493d-b22a-54fb28801519
+
+
+https://github.com/user-attachments/assets/be7009f6-bc18-407b-a509-2b65cf6d4559
+
+
 
 
 

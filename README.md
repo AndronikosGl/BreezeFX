@@ -10,8 +10,8 @@ A complete implementation of the Breeze theme for JavaFX aiming to unify the exp
 Unfortunately, rendering full checkboxes and radio buttons inside popup menu items is not phesable, thus it uses rendered pngs for both dark and light and all 10 color choices from settings.
 
 # Screenshots
-<img src="overview.png width="50%"></img>
-<img src="popup.png width="50%"></img>
+<img src="overview.png" width="50%" alt="BreezeFX Overview">
+<img src="popup.png" width="50%" alt="BreezeFX Popup">
 
 ## License & Attribution
 This project is licensed under the **GNU Lesser General Public License v2.1** (`LGPL-2.1`) — see the [LICENSE](LICENSE) file for details.

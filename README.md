@@ -11,7 +11,9 @@ Unfortunately, some advanced details like checkboxes/radiobuttons on popup menus
 
 # Trying a demo
 Download and run `demo.fxml` to try it out
-[Watch the BreezeFX Demo Video](https://github.com/AndronikosGl/BreezeFX/blob/main/final.mp4)
+https://github.com/user-attachments/assets/479cb2fa-70cc-493d-b22a-54fb28801519
+
+
 
 # Screenshots
 <img src="overview.png" width="80%" alt="BreezeFX Overview">

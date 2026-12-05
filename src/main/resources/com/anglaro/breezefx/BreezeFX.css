@@ -1,0 +1,1504 @@
+/* Breeze CSS Theme for JavaFX (Translated from GTK3 Breeze) */
+
+.root {
+    /* Theme Metadata Flags for Java Parser */
+    -fx-color-category: blue_l;
+    -fx-is-dark: l;
+
+    /* Dynamic Image Asset Variables */
+    -fx-img-unchecked: url("ui-assets/checkbox_radio/blue_l/unchecked.png");
+    -fx-img-unchecked-hov: url("ui-assets/checkbox_radio/blue_l/unchecked-hov.png");
+    -fx-img-unchecked-press: url("ui-assets/checkbox_radio/blue_l/unchecked-press.png");
+    -fx-img-checked: url("ui-assets/checkbox_radio/blue_l/checked.png");
+    -fx-img-radiooff: url("ui-assets/checkbox_radio/blue_l/radiooff.png");
+    -fx-img-radiooff-hov: url("ui-assets/checkbox_radio/blue_l/radiooff-hov.png");
+    -fx-img-radiooff-press: url("ui-assets/checkbox_radio/blue_l/radiooff-press.png");
+    -fx-img-radioon: url("ui-assets/checkbox_radio/blue_l/radioon.png");
+
+    -fx-img-arrow-down: url("ui-assets/symbols_l/arrow-down.png");
+    -fx-img-arrow-right: url("ui-assets/symbols_l/arrow-right.png");
+    -fx-img-checkmark-symbolic: url("ui-assets/symbols_l/checkmark-symbolic.png");
+    -fx-img-decr: url("ui-assets/symbols_l/decr.png");
+    -fx-img-incr: url("ui-assets/symbols_l/incr.png");
+    -fx-img-moretb: url("ui-assets/symbols_l/moretb.png");
+    -fx-img-plus: url("ui-assets/symbols_l/plus.png");
+    -fx-img-tabx: url("ui-assets/symbols_l/tabx.png");
+    -fx-img-tabx-hov: url("ui-assets/symbols_l/tabx-hov.png");
+
+    /* Color Palette derived from kdeglobals & Breeze Definitions */
+    -fx-font-family: "Noto Sans", sans-serif;
+    -fx-font-size: 15px;
+    -fx-theme-fg-color: rgb(35, 38, 41);
+    -fx-theme-text-color: rgb(35, 38, 41);
+    -fx-theme-bg-color: rgb(239, 240, 241);
+    -fx-theme-base-color: rgb(255, 255, 255);
+    -fx-theme-bg-alternate: rgb(227, 229, 231);
+    -fx-theme-view-bg-alternate: rgb(247, 247, 247);
+
+    /* Accent & Selection Colors (Default Breeze Blue / Mapped to kdeglobals AccentColor) */
+    -fx-theme-selected-bg-color: #3daee9;
+    -fx-theme-selected-fg-color: #ffffff;
+    -fx-theme-hovering-selected-bg-color: #3daee9;
+    -fx-theme-view-hover-decoration-color: #3daee9;
+    -fx-theme-view-active-decoration-color: #3daee9;
+
+    /* Accent Tints & Derived States */
+    -fx-accent-hover-border: #6bb2d6;
+    -fx-accent-pressed-fill: #cee7f7;
+    -fx-accent-menu-hover-fill: rgba(206, 231, 239, 1);
+    -fx-accent-menu-hover-border: rgba(90, 183, 234, 1);
+    -fx-accent-menubar-hover-fill: rgba(66, 174, 239, 255);
+    -fx-accent-check-fill: #b4daef;
+    -fx-accent-check-hover-fill: #a4d2ec;
+    -fx-accent-check-disabled-fill: rgba(180, 218, 239, 0.45);
+    -fx-accent-scrollbar-hover: #9cd3ef;
+    -fx-accent-row-hover: #b5dbef;
+    -fx-accent-resize-line: #39aee7;
+    -fx-accent-drag-header: rgba(57, 174, 231, 0.75);
+    -fx-accent-progress-fill: #96cfed;
+    -fx-accent-slider-tick: #95cfec;
+    -fx-accent-slider-pressed: #1d8cc6;
+
+    /* Insensitive / Disabled Colors */
+    -fx-insensitive-bg-color: #d8dadd;
+    -fx-insensitive-fg-color: rgba(32, 35, 37, 0.35);
+    -fx-insensitive-base-color: rgba(32, 35, 37, 0.35);
+    -fx-insensitive-base-fg-color: #e8e8e8;
+    -fx-insensitive-selected-bg-color: rgba(37, 164, 230, 0.35);
+    -fx-insensitive-check-border: rgba(32, 35, 37, 0.15);
+
+    /* Borders & Neutral Surfaces */
+    -fx-borders-color: #c6c8c9;
+    -fx-insensitive-borders-color: rgba(179, 182, 183, 0.35);
+    -fx-menubar-bg: #e0e0e2;
+    -fx-popup-bg: rgba(244, 245, 246, 255);
+    -fx-popup-border: rgba(198, 200, 201, 255);
+    -fx-toggle-selected-bg: #d1d2d1;
+    -fx-check-border-normal: rgba(35, 38, 41, 0.33);
+    -fx-check-pressed-bg: #e7e7e7;
+    -fx-scrollbar-thumb-border: #bdc3c6;
+    -fx-scrollbar-thumb-bg: #d6d7d6;
+    -fx-column-overlay-bg: rgba(35, 38, 41, 0.12);
+    -fx-tab-inactive-bg: #c6c8c9;
+    -fx-tab-inactive-hover-bg: #d2d4d5;
+    -fx-progress-track-bg: #dbdcdc;
+    -fx-slider-track-border: #c6c7c9;
+    -fx-slider-thumb-border: #c8c8c9;
+    -fx-slider-thumb-pressed-bg: #f0f0f0;
+    -fx-slider-disabled-track-bg: #e5e6e7;
+    -fx-slider-disabled-track-border: #dbdcdc;
+    -fx-slider-disabled-thumb-border: #d0d1d2;
+    -fx-color-hyperlink-text: black;
+
+    /* Button Colors */
+    -fx-button-bg-normal: rgb(252, 252, 252);
+    -fx-button-fg-normal: rgb(35, 38, 41);
+    -fx-button-decoration-hover: #3daee9;
+    -fx-button-decoration-focus: #3daee9;
+    -fx-button-bg-insensitive: #e5e5e5;
+    -fx-button-fg-insensitive: rgba(32, 35, 37, 0.35);
+
+    /* Status Colors */
+    -fx-warning-color: rgb(246, 116, 0);
+    -fx-error-color: rgb(218, 68, 83);
+    -fx-success-color: rgb(39, 174, 96);
+    -fx-link-color: rgb(80, 59, 255);
+
+    /* Tooltips */
+    -fx-tooltip-bg: rgb(247, 247, 247);
+    -fx-tooltip-fg: rgb(35, 38, 41);
+    -fx-tooltip-border: #cdcdce;
+
+    /* Base Styling Props */
+    -fx-background-color: -fx-theme-bg-color;
+    -fx-font-family: "Noto Sans", "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+}
+/*******************************************************************************
+ * MenuBar & Menu (Updated to match GTK Breeze preview exactly)
+ ******************************************************************************/
+.menu-bar {
+    -fx-background-color: -fx-menubar-bg;
+    -fx-border-color: transparent transparent -fx-borders-color transparent;
+    -fx-padding: 0;
+}
+
+.menu-bar > .container > .menu {
+    -fx-padding: 5px 10px;
+    -fx-background-color: transparent;
+    -fx-background-radius: 5px; /* Sharp square */
+    -fx-border-radius: 5px;     /* Sharp square */
+    -fx-border-color: transparent;
+}
+
+
+.menu-bar > .container > .menu > .label {
+    -fx-text-fill: -fx-theme-fg-color;
+}
+
+.menu-bar > .container > .menu:hover,
+.menu-bar > .container > .menu:showing {
+    -fx-background-color: -fx-accent-menubar-hover-fill; /* Pail blue fill */
+    /* Pail blue border */
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+}
+
+.menu-bar > .container > .menu:hover > .label,
+.menu-bar > .container > .menu:showing > .label {
+    -fx-text-fill: -fx-theme-fg-color;
+}
+
+.context-menu {
+    -fx-background-color: -fx-popup-bg;
+    -fx-background-radius: 6px;
+    -fx-border-color: -fx-popup-border;
+    -fx-border-radius: 6px;
+    -fx-padding: 3px 3px;
+    -fx-effect: null; /* Removes JavaFX's default popup shadow */
+}
+
+.menu-item {
+    -fx-padding: 2px 10px 3px 10px;
+    -fx-background-color: transparent;
+    -fx-background-radius: 7px; /* Rounder hover box */
+    -fx-border-color: transparent;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-min-height: 25px;
+    -fx-margin: 2px 0px; /* Gap spacing between menu options */
+}
+
+.menu-item > .label {
+    -fx-text-fill: -fx-theme-text-color;
+}
+
+/* Pail fill + Pail border with round corners on hover/focus */
+.menu-item:hover, .menu-item:focused {
+    -fx-background-color: -fx-accent-menu-hover-fill; /* Pail fill */
+    -fx-border-color: -fx-accent-menu-hover-border;     /* Pail border */
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+}
+
+.menu-item:hover > .label, .menu-item:focused > .label {
+    -fx-text-fill: -fx-theme-text-color;
+}
+
+.menu-item > .graphic-container {
+    -fx-padding: 0 8px 0 0;
+}
+.context-menu > .content {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6px;
+}
+.menu-item:armed, .menu-item:pressed {
+    -fx-background-color: -fx-accent-menu-hover-border; /* Matches hover border color */
+    -fx-border-color: -fx-accent-menu-hover-border;
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+}
+
+/* Submenu right chevron arrow (Pure CSS SVG shape - no external PNG needed) */
+.menu-item > .right-container > .arrow,
+.menu > .right-container > .arrow,
+.menu:hover > .right-container > .arrow,
+.menu:focused > .right-container > .arrow,
+.menu:showing > .right-container > .arrow {
+    -fx-background-color: transparent;
+    -fx-shape: null;
+    -fx-background-image: -fx-img-arrow-right;
+    -fx-scale-shape: true;
+    -fx-min-width: 11px;
+    -fx-pref-width: 11px;
+    -fx-max-width: 11px;
+    -fx-min-height: 11px;
+    -fx-pref-height: 11px;
+    -fx-max-height: 11px;
+    -fx-padding: 0;
+}
+
+.menu-item > .right-container,
+.menu > .right-container {
+    -fx-padding: 0px;
+    -fx-alignment: center-right;
+}
+
+
+/*******************************************************************************
+ * Core Controls & Text
+ ******************************************************************************/
+.text {
+    -fx-bounds-type: logical_vertical_center;
+    -fx-font-smoothing-type: gray;
+    -fx-fill: -fx-theme-fg-color;
+}
+
+.label {
+    -fx-text-fill: -fx-theme-fg-color;
+}
+
+.label:disabled {
+    -fx-text-fill: -fx-insensitive-fg-color;
+}
+
+/*******************************************************************************
+ * Buttons
+ ******************************************************************************/
+.button, .toggle-button {
+    -fx-background-color: -fx-borders-color, -fx-button-bg-normal;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 4px, 3px;
+    -fx-padding: 5px 12px;
+    -fx-text-fill: -fx-button-fg-normal;
+    -fx-effect: dropshadow(two-pass-box, rgba(0, 0, 0, 0.1), 1, 0.0, 0, 1.5);
+}
+
+/* On hover: change only the outer border color to #6bb2d6 while keeping background normal */
+.button:hover, .toggle-button:hover {
+    -fx-background-color: -fx-accent-hover-border, -fx-button-bg-normal;
+}
+
+.button:focused, .toggle-button:focused {
+    -fx-background-color: -fx-accent-hover-border, -fx-button-bg-normal;
+}
+
+/* On press/armed: change the background fill to #cee7f7 */
+.button:armed, .button:pressed, .toggle-button:selected {
+    -fx-background-color: -fx-accent-hover-border, -fx-accent-menu-hover-fill;
+}
+
+.button:disabled, .toggle-button:disabled {
+    -fx-background-color: -fx-insensitive-borders-color, -fx-button-bg-insensitive;
+    -fx-text-fill: -fx-button-fg-insensitive;
+}
+
+/* On press/armed: change the background fill to #cee7f7 for both Button and ToggleButton */
+.button:armed, .button:pressed,
+.toggle-button:armed, .toggle-button:pressed {
+    -fx-background-color: -fx-accent-hover-border, -fx-accent-menu-hover-fill;
+}
+
+/* Toggled ON state: #d1d2d1 interior fill */
+.toggle-button:selected {
+    -fx-background-color: -fx-borders-color, -fx-toggle-selected-bg;
+    -fx-effect: null; /* Optional: removes drop shadow so the toggled button looks pressed-in */
+}
+
+/* Keep blue border when hovering or focusing an already-toggled button */
+.toggle-button:selected:hover,
+.toggle-button:selected:focused {
+    -fx-background-color: -fx-accent-hover-border, -fx-toggle-selected-bg;
+}
+
+/*******************************************************************************
+ * Text Input (TextField, TextArea, Spinner)
+ ******************************************************************************/
+.text-field, .text-area, .spinner {
+    -fx-background-color: -fx-borders-color, -fx-theme-base-color;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 4px, 3px;
+    -fx-padding: 4px 7px;
+    -fx-text-fill: -fx-theme-text-color;
+    -fx-prompt-text-fill: derive(-fx-theme-text-color, 50%);
+}
+
+.text-field:focused, .text-area:focused, .spinner:focused {
+    -fx-background-color: -fx-theme-view-active-decoration-color, -fx-theme-base-color;
+}
+
+.text-field:disabled, .text-area:disabled, .spinner:disabled {
+    -fx-background-color: -fx-insensitive-borders-color, -fx-insensitive-bg-color;
+    -fx-text-fill: -fx-insensitive-fg-color;
+}
+
+/* Remove inner scroll-pane/content glow and border inside TextArea */
+.text-area .scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.text-area .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.text-area .scroll-pane .content {
+    -fx-background-color: -fx-theme-base-color;
+    -fx-background-radius: 3px;
+}
+
+.text-area:disabled .scroll-pane .content {
+    -fx-background-color: -fx-insensitive-bg-color;
+}
+/* Remove scrollbar background fill and divider border inside TextArea */
+.text-area .scroll-bar,
+.text-area .scroll-bar:vertical,
+.text-area .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.text-area .scroll-bar > .track {
+    -fx-background-color: transparent;
+}
+
+
+/*******************************************************************************
+ * CheckBox (GTK Breeze - 16x16 Exact)
+ ******************************************************************************/
+
+.check-box {
+    -fx-graphic-text-gap: 7px;
+    -fx-text-fill: -fx-theme-text-color;
+}
+
+.check-box:disabled {
+    -fx-text-fill: -fx-insensitive-fg-color;
+    -fx-opacity: 1.0;
+}
+
+/* Unchecked 16x16 box */
+.check-box > .box {
+    -fx-background-color: -fx-check-border-normal, -fx-button-bg-normal;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 4px, 3px;
+    -fx-min-width: 16px;
+    -fx-pref-width: 16px;
+    -fx-max-width: 16px;
+    -fx-min-height: 16px;
+    -fx-pref-height: 16px;
+    -fx-max-height: 16px;
+    -fx-padding: 3px;
+}
+
+/* Hover & Focus */
+.check-box:hover > .box,
+.check-box:focused > .box {
+    -fx-background-color: -fx-theme-selected-bg-color, -fx-button-bg-normal;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 4px, 3px;
+}
+
+/* Checked: #b4daef interior fill + Breeze blue border */
+.check-box:selected > .box {
+    -fx-background-color: -fx-theme-selected-bg-color, -fx-accent-menu-hover-fill;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 4px, 3px;
+}
+
+.check-box:selected:hover > .box,
+.check-box:selected:focused > .box {
+    -fx-background-color: -fx-theme-selected-bg-color, -fx-accent-check-hover-fill;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 4px, 3px;
+}
+
+/* Checkmark mark (#232629) */
+.check-box:selected > .box > .mark {
+    -fx-shape: null; /* Disable vector shape */
+    -fx-background-color: transparent;
+    -fx-background-image: -fx-img-checkmark-symbolic;
+    -fx-background-size: 14px 14px;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+}
+
+/* Disabled states */
+.check-box:disabled > .box {
+    -fx-background-color: -fx-insensitive-check-border, -fx-insensitive-bg-color;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 4px, 3px;
+}
+
+.check-box:selected:disabled > .box {
+    -fx-background-color: -fx-insensitive-selected-bg-color, -fx-accent-check-disabled-fill;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 4px, 3px;
+}
+
+.check-box:selected:disabled > .box > .mark {
+    -fx-background-color: -fx-insensitive-fg-color;
+}
+/* Fill interior with #e7e7e7 only while pressed */
+.check-box:pressed > .box,
+.check-box:armed > .box,
+.check-box:selected:pressed > .box,
+.check-box:selected:armed > .box {
+    -fx-background-color: -fx-theme-selected-bg-color, -fx-check-pressed-bg;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 4px, 3px;
+}
+
+/*******************************************************************************
+ * ComboBox & ChoiceBox (Fixed Syntax & Wide Arrow Button)
+ ******************************************************************************/
+.choice-box {
+    -fx-background-color: -fx-borders-color, -fx-button-bg-normal;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 4px, 3px;
+    -fx-effect: dropshadow(two-pass-box, rgba(0, 0, 0, 0.1), 1, 0.0, 0, 1.5);
+}
+
+.choice-box:hover {
+    -fx-background-color: -fx-button-decoration-hover, -fx-button-bg-normal;
+}
+
+.choice-box:focused {
+    -fx-background-color: -fx-button-decoration-focus, -fx-button-bg-normal;
+}
+
+.choice-box > .label {
+    -fx-text-fill: -fx-theme-text-color;
+    -fx-background-color: transparent;
+}
+
+.combo-box, .combo-box-base {
+    -fx-background-color: -fx-borders-color, -fx-button-bg-normal;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 4px, 3px;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(two-pass-box, rgba(0, 0, 0, 0.1), 1, 0.0, 0, 1.5);
+}
+
+.combo-box:hover, .combo-box-base:hover {
+    -fx-background-color: -fx-button-decoration-hover, -fx-button-bg-normal;
+}
+
+.combo-box:focused, .combo-box-base:focused,
+.combo-box:showing, .combo-box-base:showing {
+    -fx-background-color: -fx-button-decoration-focus, -fx-button-bg-normal;
+}
+
+/* Editable ComboBox: Flatten the right edge of the text input so it meets the separator cleanly */
+.combo-box-base:editable > .text-field {
+    -fx-background-color: -fx-theme-base-color;
+    -fx-background-insets: 1 0 1 1;
+    -fx-background-radius: 3px 0 0 3px;
+    -fx-padding: 4px 7px;
+}
+
+.combo-box-base:editable:focused > .text-field {
+    -fx-background-color: -fx-theme-base-color;
+}
+
+.combo-box > .list-cell, .combo-box-base > .list-cell {
+    -fx-text-fill: -fx-theme-text-color;
+    -fx-background-color: transparent;
+    -fx-padding: 4px 8px;
+}
+
+/* Wide arrow button with a flat 1px left vertical separator line */
+.combo-box-base > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent transparent -fx-borders-color;
+    -fx-border-width: 0 0 0 1px;
+    -fx-border-insets: 1px 0 1px 0;
+    -fx-background-radius: 0 3px 3px 0;
+    -fx-min-width: 28px;
+    -fx-pref-width: 28px;
+    -fx-max-width: 28px;
+    -fx-padding: 5;
+    -fx-alignment: center;
+}
+
+/* Render arrow-down.png cleanly without a solid black background box */
+.combo-box-base > .arrow-button > .arrow,
+.choice-box > .open-button > .arrow {
+    -fx-background-color: transparent;
+    -fx-shape: null;
+    -fx-background-image: -fx-img-arrow-down;
+    -fx-background-size: contain;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+    -fx-padding: 0;
+    -fx-min-width: 12px;
+    -fx-pref-width: 12px;
+    -fx-max-width: 12px;
+    -fx-min-height: 12px;
+    -fx-pref-height: 12px;
+    -fx-max-height: 12px;
+}
+
+.choice-box > .open-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 8px 0 6px;
+}
+/*******************************************************************************
+ * ScrollBar (16px Max Width, #bdc3c6 Border, #d6d7d6 Fill)
+ ******************************************************************************/
+.scroll-bar {
+    -fx-background-color: -fx-theme-bg-color;
+    -fx-padding: 0;
+}
+
+.scroll-bar:vertical {
+    -fx-border-color: transparent transparent transparent -fx-borders-color;
+    -fx-min-width: 14px;
+    -fx-pref-width: 14px;
+    -fx-max-width: 14px;
+}
+
+.scroll-bar:horizontal {
+    -fx-border-color: -fx-borders-color transparent transparent transparent;
+    -fx-min-height: 14px;
+    -fx-pref-height: 14px;
+    -fx-max-height: 14px;
+}
+
+.scroll-bar > .track {
+    -fx-background-color: transparent;
+}
+
+/* Handle: #bdc3c6 1px border layer, #d6d7d6 inner fill layer */
+.scroll-bar > .thumb {
+    -fx-background-color: -fx-scrollbar-thumb-border, -fx-scrollbar-thumb-bg;
+    -fx-background-insets: 2px, 3px;
+    -fx-background-radius: 6px, 5px;
+}
+
+/* Breeze blue border highlight on hover/drag */
+/* Handle: #9cd3ef border and fill on hover/drag */
+.scroll-bar > .thumb:hover,
+.scroll-bar > .thumb:pressed {
+    -fx-background-color: -fx-accent-scrollbar-hover, -fx-accent-scrollbar-hover;
+}
+
+
+/* Keep arrow buttons collapsed */
+.scroll-bar > .increment-button,
+.scroll-bar > .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+.scroll-bar > .increment-button, .scroll-bar > .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/*******************************************************************************
+ * Lists, Tables, & Tree Views
+ ******************************************************************************/
+.list-view, .table-view, .tree-view, .tree-table-view {
+    -fx-background-color: -fx-borders-color, -fx-theme-base-color;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 3px;
+}
+
+.list-cell, .table-cell, .tree-cell, .tree-table-cell {
+    -fx-padding: 4px 8px;
+    -fx-text-fill: -fx-theme-text-color;
+    -fx-background-color: transparent;
+}
+
+.list-cell:hover, .table-row-cell:hover, .tree-cell:hover {
+    -fx-background-color: derive(-fx-theme-selected-bg-color, 80%);
+}
+
+.list-cell:filled:selected, .table-row-cell:filled:selected, .tree-cell:filled:selected {
+    -fx-background-color: -fx-theme-selected-bg-color;
+    -fx-text-fill: -fx-theme-selected-fg-color;
+}
+
+.table-view .column-header, .tree-table-view .column-header {
+    -fx-background-color: -fx-borders-color, -fx-button-bg-normal;
+    -fx-background-insets: 0, 0 1 1 0;
+    -fx-padding: 5px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -fx-button-fg-normal;
+}
+/* Row & Cell Hover (#b5dbef) */
+.list-cell:hover, .table-row-cell:hover, .tree-cell:hover {
+    -fx-background-color: -fx-accent-row-hover;
+}
+
+/* Column Drag & Resize Line (#39aee7) */
+.table-view .column-resize-line,
+.tree-table-view .column-resize-line {
+    -fx-background-color: -fx-accent-resize-line;
+    -fx-padding: 0 0.5px 0 0.5px;
+}
+
+/* Floating Column Header while dragging (#39aee7) */
+.table-view .column-drag-header,
+.tree-table-view .column-drag-header {
+    -fx-background-color: -fx-accent-drag-header;
+    -fx-border-color: -fx-accent-resize-line;
+    -fx-border-width: 1px;
+}
+
+/* Darkened overlay behind the dragged column */
+.table-view .column-overlay,
+.tree-table-view .column-overlay {
+    -fx-background-color: -fx-column-overlay-bg;
+}
+/* Silence default CheckBox box & mark inside TableView */
+.table-cell .check-box > .box {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-background-image: -fx-img-unchecked;
+    -fx-background-size: 16px 16px;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+}
+
+.table-cell .check-box:selected > .box {
+    -fx-background-color: transparent;
+    -fx-background-image: -fx-img-checked;
+}
+
+.table-cell .check-box > .box > .mark,
+.table-cell .check-box:selected > .box > .mark {
+    -fx-shape: null;
+    -fx-background-color: transparent;
+    -fx-background-image: null;
+}
+
+/* Silence default RadioButton circle & dot inside TableView */
+.table-cell .radio-button > .radio {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-background-image: -fx-img-radiooff;
+    -fx-background-size: 16px 16px;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+}
+
+.table-cell .radio-button:selected > .radio {
+    -fx-background-color: transparent;
+    -fx-background-image: -fx-img-radioon;
+}
+
+.table-cell .radio-button > .radio > .dot,
+.table-cell .radio-button:selected > .radio > .dot {
+    -fx-shape: null;
+    -fx-background-color: transparent;
+}
+/* Flatten the empty filler space to match column headers (#fcfcfc with 1px bottom border) */
+.table-view .filler,
+.tree-table-view .filler {
+    -fx-background-color: -fx-borders-color, -fx-button-bg-normal;
+    -fx-background-insets: 0, 0 0 1 0;
+    -fx-padding: 5px;
+}
+
+/* Flatten the '+' column menu button and remove Modena's gradient */
+.table-view .show-hide-columns-button,
+.tree-table-view .show-hide-columns-button {
+    -fx-background-color: -fx-borders-color, -fx-button-bg-normal;
+    -fx-background-insets:  0, 1 0 1 1;
+    -fx-padding: 9px;
+}
+
+.table-view .show-hide-columns-button:hover,
+.tree-table-view .show-hide-columns-button:hover {
+    -fx-background-color: -fx-accent-hover-border, -fx-button-bg-normal;
+}
+
+/* Silence the default '+' vector shape and render plus.png */
+.table-view .column-header-background .show-hide-columns-button .show-hide-column-image,
+.tree-table-view .column-header-background .show-hide-columns-button .show-hide-column-image {
+    -fx-shape: "";
+    -fx-scale-shape: false;
+    -fx-background-color: transparent;
+    -fx-background-image: -fx-img-plus;
+    -fx-background-size: 10px 10px;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+    -fx-padding: 9px;
+    -fx-min-width: 12px;
+    -fx-pref-width: 12px;
+    -fx-max-width: 12px;
+    -fx-min-height: 12px;
+    -fx-pref-height: 12px;
+    -fx-max-height: 12px;
+}
+
+/*******************************************************************************
+ * TabPane & Tabs (0px Unselected Corners, 1px Border, Open Bottom on Selected)
+ ******************************************************************************/
+.tab-pane {
+    -fx-tab-min-height: 26px;
+    -fx-tab-max-height: 30px;
+}
+
+/* Remove default Modena header strip */
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-effect: null;
+}
+
+/* Shift header area 1px down so selected tab overlaps content top border */
+.tab-pane > .tab-header-area {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-translate-y: 1px;
+}
+
+/* Keep headers-region transparent so outer edges stay strictly 1px */
+.tab-pane > .tab-header-area > .headers-region {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* Inactive Tabs: flat #c6c8c9 with sharp 0px corners */
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: -fx-tab-inactive-bg;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 5px 8px 5px 10px; /* Top, Right (near X), Bottom, Left (near Icon) */
+    -fx-min-width: 150px;          /* Forces wider Breeze-style tabs so gaps are visible */
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:hover {
+    -fx-background-color: -fx-tab-inactive-hover-bg;
+    -fx-background-radius: 0;
+}
+
+/* Selected Tab:
+ *   Layer 1 (#c6c8c9): 1px top, left, right border (0 bottom inset so no bottom border draws)
+ *   Layer 2 (#3daee9): 3px top accent bar
+ *   Layer 3 (#f7f7f7): Tab fill extending -2px down to erase the content area's top border */
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: -fx-borders-color, -fx-theme-selected-bg-color, -fx-theme-bg-color;
+    -fx-background-insets: 0, 1 1 0 1, 4 1 -2px 1;
+    -fx-background-radius: 4px 4px 0 0, 3px 3px 0 0, 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab .tab-label {
+    -fx-text-fill: -fx-theme-fg-color;
+    -fx-font-weight: normal;
+    -fx-graphic-text-gap: 8px;     /* Gap between the left icon and the text */
+    -fx-padding: 0 8px 0 0;
+}
+
+/* Content Area: 1px #c6c8c9 border with solid white (#ffffff) fill */
+.tab-pane > .tab-content-area {
+    -fx-background-color: -fx-borders-color, -fx-theme-base-color;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 0 0px 0px 0px, 0 0px 0px 0px;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 1;
+}
+/* Tab Close Button */
+.tab-pane > .tab-header-area > .headers-region > .tab > .tab-container > .tab-close-button {
+    -fx-shape: null;
+    -fx-background-color: transparent;
+    -fx-background-image: -fx-img-tabx;
+    -fx-background-size: 16px 16px;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+    -fx-min-width: 16px;
+    -fx-effect: null;
+    -fx-pref-width: 16px;
+    -fx-max-width: 16px;
+    -fx-min-height: 16px;
+    -fx-pref-height: 16px;
+    -fx-max-height: 16px;
+    -fx-padding: 0px;
+
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab > .tab-container > .tab-close-button:hover {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-effect: null;
+    -fx-background-image: -fx-img-tabx-hov;
+}
+
+/* Center the tab container and spread items */
+.tab-pane > .tab-header-area > .headers-region > .tab > .tab-container {
+    -fx-alignment: center;
+}
+/*******************************************************************************
+ * TabPane Overflow / Expand Button (Outline-Only Hover, 4px Radius, Unclipped)
+ ******************************************************************************/
+.tab-pane > .tab-header-area > .control-buttons-tab {
+    -fx-background-color: transparent;
+    -fx-padding: 0px 0px 0px 0px; /* Right padding prevents right-edge clipping */
+}
+
+.tab-pane > .tab-header-area > .control-buttons-tab > .container {
+    -fx-padding: -7px;
+
+}
+
+/* Normal state: invisible border, transparent background */
+.tab-pane > .tab-header-area > .control-buttons-tab > .container > .tab-down-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0px;
+    -fx-border-color: transparent;
+    -fx-border-width: 0px;
+    -fx-border-radius: 0px;
+    -fx-padding: 2px -5px;
+    -fx-effect: null;
+
+}
+
+
+
+/* Render moretb.png cleanly inside */
+.tab-pane > .tab-header-area > .control-buttons-tab > .container > .tab-down-button > .arrow {
+    -fx-shape: null;
+    -fx-background-color: -fx-theme-bg-color;
+    -fx-background-image: -fx-img-moretb;
+    -fx-background-size: 14px 14px;
+    -fx-background-size: contain;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+    -fx-min-width: 14px;
+    -fx-pref-width: 18px;
+    -fx-max-width: 120px;
+    -fx-min-height: 14px;
+    -fx-pref-height: 37px;
+    -fx-max-height: 120px;
+    -fx-padding: -5PX;
+    -fx-border-width: 1px;
+    -fx-border-color: -fx-borders-color;
+    -fx-border-radius: 0px;
+}
+
+
+/*******************************************************************************
+ * ProgressBar Styling (Breeze Style)
+ ******************************************************************************/
+.progress-bar {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.progress-bar > .track {
+    -fx-background-color: -fx-progress-track-bg; /* Light gray track background */
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;   /* Fully rounded pill ends */
+    -fx-padding: 4px;             /* Controls the thickness of the track */
+    -fx-border-color: -fx-borders-color;
+    -fx-border-radius: 6px;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: -fx-accent-progress-fill; /* Breeze blue */
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;   /* Fully rounded fill bar */
+    -fx-padding: 0;
+    -fx-border-color: -fx-theme-selected-bg-color;
+    -fx-border-radius: 6px;
+}
+
+/*******************************************************************************
+ * Slider Styling (Breeze Style)
+ ******************************************************************************/
+.slider {
+    -fx-background-color: transparent;
+}
+
+/* The background track line */
+.slider > .track {
+    -fx-background-color: -fx-insensitive-bg-color;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4px;
+    -fx-padding: 2px; /* Track thickness */
+    -fx-border-color: -fx-slider-track-border;
+    -fx-border-radius: 4px;
+    -fx-pref-height: 6px;
+    -fx-min-height: 6px;
+    -fx-max-height: 6px;
+}
+
+/* The filled portion of the track (left of the thumb) */
+.slider > .axis {
+    -fx-tick-mark-stroke: transparent;
+    -fx-tick-label-fill: -fx-accent-slider-tick;
+}
+
+/* The draggable thumb handle */
+/* The draggable thumb handle (normal state with #d7d7d8 border) */
+.slider > .thumb {
+    -fx-background-color: -fx-slider-thumb-border, -fx-theme-base-color; /* Gray border layer, white fill layer */
+    -fx-background-insets: 0, 1px;          /* Insets create the 1px border effect */
+    -fx-background-radius: 9px;          /* Perfect circle */
+    -fx-padding: 9px;                       /* Controls thumb size */
+    -fx-effects: null;
+}
+
+/* Blue border on hover */
+.slider > .thumb:hover {
+    -fx-background-color: -fx-theme-selected-bg-color, -fx-theme-base-color; /* Blue border layer, white fill layer */
+}
+
+.slider > .thumb:pressed {
+    -fx-background-color: -fx-accent-slider-pressed, -fx-theme-base-color;
+}
+
+/* Disabled Slider State */
+.slider:disabled {
+    -fx-opacity: 1.0; /* Prevents JavaFX from washing out your exact hex colors */
+}
+
+.slider:disabled > .track {
+    -fx-background-color: -fx-slider-disabled-track-bg;
+    -fx-border-color: -fx-slider-disabled-track-border;
+}
+
+.slider:disabled > .thumb {
+    -fx-background-color: -fx-slider-disabled-thumb-border, -fx-button-bg-insensitive; /* Border layer (#e5e6e7), fill layer (#e5e5e5) */
+    -fx-background-insets: 0, 1px;
+}
+
+
+/*******************************************************************************
+ * Tooltips & Popups
+ ******************************************************************************/
+.tooltip {
+    -fx-background-color: -fx-tooltip-border, -fx-tooltip-bg;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 4px;
+    -fx-padding: 5px;
+    -fx-text-fill: -fx-tooltip-fg;
+}
+
+/*******************************************************************************
+ * ComboBox Dropdown & Popup Styling (Matching Context Menu Properties)
+ *************************************************----------------*************/
+.combo-box-popup .list-view {
+    -fx-background-color: -fx-popup-bg;
+    -fx-background-radius: 6px;
+    -fx-border-color: -fx-popup-border;
+    -fx-border-radius: 6px;
+    -fx-padding: 6px;
+    -fx-effect: null; /* Removes default popup shadow */
+}
+
+.combo-box-popup .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell {
+    -fx-padding: 4px 10px;
+    -fx-background-color: transparent;
+    -fx-background-radius: 5px;
+    -fx-border-color: transparent;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-margin: 1px 0px;
+    -fx-text-fill: -fx-theme-text-color;
+}
+
+.combo-box-popup .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:hover,
+.combo-box-popup .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected {
+    -fx-background-color: -fx-accent-menu-hover-fill; /* Pail fill */
+    -fx-border-color: -fx-accent-menu-hover-border;     /* Pail border */
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+    -fx-text-fill: -fx-theme-text-color;
+}
+
+/*******************************************************************************
+ * RadioButton (GTK Breeze - 16x16 Exact, matching CheckBox states)
+ ******************************************************************************/
+
+.radio-button {
+    -fx-graphic-text-gap: 7px;
+    -fx-text-fill: -fx-theme-text-color;
+}
+
+.radio-button:disabled {
+    -fx-text-fill: -fx-insensitive-fg-color;
+    -fx-opacity: 1.0;
+}
+
+/* Unselected 16x16 circle */
+.radio-button > .radio {
+    -fx-background-color: -fx-check-border-normal, -fx-button-bg-normal;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 50%;
+    -fx-min-width: 16px;
+    -fx-pref-width: 16px;
+    -fx-max-width: 16px;
+    -fx-min-height: 16px;
+    -fx-pref-height: 16px;
+    -fx-max-height: 16px;
+    -fx-padding: 0px 0px 2px 0px;
+}
+
+/* Hover & Focus */
+.radio-button:hover > .radio,
+.radio-button:focused > .radio {
+    -fx-background-color: -fx-theme-selected-bg-color, -fx-button-bg-normal;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 50%;
+}
+
+/* Selected: #b4daef interior fill + Breeze blue border */
+.radio-button:selected > .radio {
+    -fx-background-color: -fx-theme-selected-bg-color, -fx-accent-menu-hover-fill;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 50%;
+}
+
+.radio-button:selected:hover > .radio,
+.radio-button:selected:focused > .radio {
+    -fx-background-color: -fx-theme-selected-bg-color, -fx-accent-check-hover-fill;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 50%;
+}
+
+/* Inner circle dot (#232629) */
+.radio-button > .radio > .dot {
+    -fx-background-color: transparent;
+    -fx-background-radius: 50%;
+    -fx-shape: null;
+    -fx-min-width: 6px;
+    -fx-pref-width: 6px;
+    -fx-max-width: 6px;
+    -fx-min-height: 6px;
+    -fx-pref-height: 6px;
+    -fx-max-height: 6px;
+}
+
+.radio-button:selected > .radio > .dot {
+    -fx-background-color: -fx-theme-text-color;
+    -fx-background-radius: 50%;
+}
+
+/* Disabled states */
+.radio-button:disabled > .radio {
+    -fx-background-color: -fx-insensitive-check-border, -fx-insensitive-bg-color;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 50%;
+}
+
+.radio-button:selected:disabled > .radio {
+    -fx-background-color: -fx-insensitive-selected-bg-color, -fx-accent-check-disabled-fill;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 50%;
+}
+
+.radio-button:selected:disabled > .radio > .dot {
+    -fx-background-color: -fx-insensitive-fg-color;
+}
+
+/* Fill interior with #e7e7e7 only while pressed */
+.radio-button:pressed > .radio,
+.radio-button:armed > .radio,
+.radio-button:selected:pressed > .radio,
+.radio-button:selected:armed > .radio {
+    -fx-background-color: -fx-theme-selected-bg-color, -fx-check-pressed-bg;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 50%;
+}
+/*******************************************************************************
+ * CheckMenuItem & RadioMenuItem (Custom Image States)
+ ******************************************************************************/
+.check-menu-item > .left-container > .check {
+    -fx-shape: null;
+    -fx-background-color: transparent;
+    -fx-background-image: -fx-img-unchecked;
+    -fx-background-size: 16px 16px;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+    -fx-min-width: 16px;
+    -fx-pref-width: 16px;
+    -fx-max-width: 16px;
+    -fx-min-height: 16px;
+    -fx-pref-height: 16px;
+    -fx-max-height: 16px;
+}
+
+.check-menu-item:hover > .left-container > .check,
+.check-menu-item:focused > .left-container > .check {
+    -fx-background-color: transparent;
+    -fx-background-image: -fx-img-unchecked-hov;
+}
+
+.check-menu-item:armed > .left-container > .check,
+.check-menu-item:pressed > .left-container > .check {
+    -fx-background-color: transparent;
+    -fx-background-image: -fx-img-unchecked-press;
+}
+
+.check-menu-item:checked > .left-container > .check,
+.check-menu-item:checked:hover > .left-container > .check,
+.check-menu-item:checked:focused > .left-container > .check,
+.check-menu-item:checked:armed > .left-container > .check,
+.check-menu-item:checked:pressed > .left-container > .check {
+    -fx-background-color: transparent;
+    -fx-background-image: -fx-img-checked;
+}
+
+.radio-menu-item > .left-container > .radio {
+    -fx-shape: null;
+    -fx-background-color: transparent;
+    -fx-background-image: -fx-img-radiooff;
+    -fx-background-size: 16px 16px;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+    -fx-min-width: 16px;
+    -fx-pref-width: 16px;
+    -fx-max-width: 16px;
+    -fx-min-height: 16px;
+    -fx-pref-height: 16px;
+    -fx-max-height: 16px;
+}
+
+.radio-menu-item:hover > .left-container > .radio,
+.radio-menu-item:focused > .left-container > .radio {
+    -fx-background-color: transparent;
+    -fx-background-image: -fx-img-radiooff-hov;
+}
+
+.radio-menu-item:armed > .left-container > .radio,
+.radio-menu-item:pressed > .left-container > .radio {
+    -fx-background-color: transparent;
+    -fx-background-image: -fx-img-radiooff-press;
+}
+
+.radio-menu-item:checked > .left-container > .radio,
+.radio-menu-item:checked:hover > .left-container > .radio,
+.radio-menu-item:checked:focused > .left-container > .radio,
+.radio-menu-item:checked:armed > .left-container > .radio,
+.radio-menu-item:checked:pressed > .left-container > .radio {
+    -fx-background-color: transparent;
+    -fx-background-image: -fx-img-radioon;
+}
+/* Tighten left container spacing & pull menu item left padding closer */
+.menu-item {
+    -fx-padding: 5px 5px 3px 6px; /* Reduced left padding from 10px to 6px */
+}
+
+.menu-item > .left-container {
+    -fx-padding: 0 6px 0 0; /* Gap between the 16x16 checkbox and the label text */
+}
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+/*******************************************************************************
+ * ProgressIndicator (Pure-CSS Full 270° Breeze Ring - Zero Java Code)
+ ******************************************************************************/
+.progress-indicator {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-min-width: 24px;
+    -fx-min-height: 24px;
+}
+
+.progress-indicator:indeterminate > .spinner {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-effect: null;
+    -fx-padding: 0;
+}
+
+/* Give each segment the full 24x24 box and draw the complete 270° tapered arc */
+.progress-indicator:indeterminate .segment {
+    -fx-background-color: -fx-theme-selected-bg-color; /* #3daee9 */
+    -fx-shape: "M 0 0 L 0.01 0 M 100 100 L 99.99 100 M 50 5 L 50.8 5 A 1.2 1.2 0 0 1 52 6.2 L 52 8.6 A 1.2 1.2 0 0 1 50.8 9.8 L 50 9.8 A 40.2 40.2 0 0 0 50 90.2 A 44.46 44.46 0 0 0 94.32 42.19 A 45 45 0 0 1 50 95 A 45 45 0 0 1 50 5 Z";
+    -fx-scale-shape: true;
+    -fx-padding: 12px;
+}
+
+
+
+/* Hide the percentage/done text underneath */
+.progress-indicator .percentage {
+    -fx-fill: transparent;
+    -fx-font-size: 0px;
+}
+
+/*******************************************************************************
+ * ProgressIndicator (Determinate Mode - Responsive Full-Bounds Pie)
+ ******************************************************************************/
+.progress-indicator:determinate > .determinate-indicator {
+    -fx-padding: 0;
+}
+
+/* Remove the outer gray circle and inner shadow */
+.progress-indicator:determinate > .determinate-indicator > .indicator {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-effect: null;
+}
+
+/* Scale the pie dynamically with the control's size (no hardcoded px lock) */
+.progress-indicator:determinate > .determinate-indicator > .progress {
+    -fx-background-color: -fx-theme-selected-bg-color; /* #3daee9 */
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+/* Hide the 100% checkmark so it stays a clean blue circle at 1.0 */
+.progress-indicator:determinate > .determinate-indicator > .tick {
+    -fx-background-color: transparent;
+    -fx-shape: null;
+    -fx-padding: 0;
+}
+
+/* Collapse the percentage label completely so the pie fills 100% of the height */
+.progress-indicator > .determinate-indicator > .percentage {
+    -fx-fill: transparent;
+    -fx-font-size: 0px;
+    -fx-padding: 0;
+    -fx-min-height: 0;
+    -fx-pref-height: 0;
+    -fx-max-height: 0;
+}
+/* Collapse the percentage Text node (must be > 0px so JavaFX doesn't fall back to 13px) */
+.progress-indicator .percentage,
+.progress-indicator > .determinate-indicator > .percentage {
+    -fx-fill: transparent;
+    -fx-max-height: 0;
+    -fx-font-size: 0.00000000000000000001px;
+}
+/*******************************************************************************
+ * Spinner (GTK3 Breeze Horizontal Layout: [ Value   -   + ])
+ * Note: Add styleClass="arrows-on-right-horizontal" on the Spinner in FXML/Scene Builder
+ ******************************************************************************/
+.spinner {
+    -fx-background-color: -fx-borders-color, -fx-theme-base-color;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 4px, 3px;
+    -fx-padding: 1px;
+}
+
+/* Blue border ONLY when clicking/focusing the inner text area (no hover border) */
+.spinner:contains-focus {
+    -fx-background-color: -fx-theme-view-active-decoration-color, -fx-theme-base-color;
+}
+
+.spinner:disabled {
+    -fx-background-color: -fx-insensitive-borders-color, -fx-insensitive-bg-color;
+}
+
+/* Flatten the inner TextField so it blends seamlessly into the Spinner box */
+.spinner > .text-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 3px 0 0 3px;
+    -fx-padding: 4px 8px;
+    -fx-text-fill: -fx-theme-text-color;
+}
+
+.spinner:disabled > .text-field {
+    -fx-text-fill: -fx-insensitive-fg-color;
+}
+
+/* '-' (decrement) and '+' (increment) button containers */
+.spinner .decrement-arrow-button,
+.spinner .increment-arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-min-width: 26px;
+    -fx-pref-width: 26px;
+    -fx-max-width: 26px;
+    -fx-cursor: hand;
+}
+
+/* Decrement ('-') Icon */
+.spinner .decrement-arrow-button .decrement-arrow {
+    -fx-shape: null;
+    -fx-background-color: transparent;
+    -fx-background-image: -fx-img-decr;
+    -fx-background-size: 10px 6px;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+    -fx-min-width: 16px;
+    -fx-pref-width: 16px;
+    -fx-max-width: 16px;
+    -fx-min-height: 16px;
+    -fx-pref-height: 16px;
+    -fx-max-height: 16px;
+    -fx-padding: 0;
+}
+
+.spinner .decrement-arrow-button:hover .decrement-arrow,
+.spinner .decrement-arrow-button:pressed .decrement-arrow {
+    -fx-background-image: -fx-img-decr;
+}
+
+/* Increment ('+') Icon */
+.spinner .increment-arrow-button .increment-arrow {
+    -fx-shape: null;
+    -fx-background-color: transparent;
+    -fx-background-image: -fx-img-incr;
+    -fx-background-size: 10px 6px;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+    -fx-min-width: 16px;
+    -fx-pref-width: 16px;
+    -fx-max-width: 16px;
+    -fx-min-height: 16px;
+    -fx-pref-height: 16px;
+    -fx-max-height: 16px;
+    -fx-padding: 0;
+}
+
+.spinner .increment-arrow-button:hover .increment-arrow,
+.spinner .increment-arrow-button:pressed .increment-arrow {
+    -fx-background-image: -fx-img-incr;
+}
+/*******************************************************************************
+ * ColorPicker Dropdown Popup (#f7f7f7 Flat Surface)
+ ******************************************************************************/
+.color-palette {
+    -fx-background-color: -fx-borders-color, -fx-tooltip-bg;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 6px, 5px;
+    -fx-padding: 6px 5px;
+    -fx-effect: null;
+}
+
+/* Removes Modena's default background gradient behind the swatches and link */
+.color-palette-region,
+.color-palette > .color-picker-grid,
+.color-palette > .separator {
+    -fx-background-color: transparent;
+}
+
+/* Custom Color link */
+.color-palette > .hyperlink {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-color-hyperlink-text;
+    -fx-border-color: transparent;
+    -fx-padding: -2px 0 0px 0;
+}
+
+.color-palette > .hyperlink:hover {
+    -fx-underline: true;
+}
+/* Magnified hover swatch inside the ColorPicker popup */
+.color-palette-region > .color-square.hover-square {
+    -fx-border-color: -fx-theme-selected-bg-color; /* Breeze focus/selection color (change to #232629 or #c6c8c9 if preferred) */
+    -fx-border-width: 1px;
+    -fx-border-insets: -1;
+    -fx-background-color: transparent, -fx-theme-base-color; /* Replaces Modena's faint blue glow with a clean white mat */
+    -fx-background-insets: -3, -1;
+    -fx-background-radius: 5, 0;
+    -fx-scale-x: 1.5;
+    -fx-scale-y: 1.5;
+}
+/* Remove the vertical separator line on ColorPicker's arrow button */
+.color-picker > .arrow-button {
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+/*******************************************************************************
+ * Gluon ToggleButtonGroup (Flat, Stretched, No Material Icons)
+ ******************************************************************************/
+.toggle-button-group {
+    -fx-spacing: 0;
+    -fx-background-color: transparent;
+    -fx-effect: null; /* Removes any outer drop shadow */
+    -fx-padding: 0;
+}
+
+.toggle-button-group > .toggle-button {
+    -fx-effect: null; /* Removes Gluon Glisten's inner/outer button shadow */
+    -fx-max-width: Infinity; /* Stretches buttons to fill the group width */
+    -fx-max-height: Infinity;
+    -fx-content-display: text-only; /* Hides the Material icon font glyphs (ệ, ḋ, ë) */
+    -fx-background-radius: 0, 0;
+    -fx-background-insets: 0 0 0 -1, 1 1 1 0;
+}
+
+.toggle-button-group > .toggle-button:first-child {
+    -fx-background-radius: 4px 0 0 4px, 3px 0 0 3px;
+    -fx-background-insets: 0, 1;
+}
+
+.toggle-button-group > .toggle-button:last-child {
+    -fx-background-radius: 0 4px 4px 0, 0 3px 3px 0;
+}
+/* Segmented ToggleButton Bar (e.g., HSB | RGB | Web in CustomColorDialog) */
+.toggle-button.left-pill {
+    -fx-background-radius: 4px 0 0 4px, 3px 0 0 3px;
+}
+
+.toggle-button.center-pill {
+    -fx-background-radius: 0, 0;
+    -fx-background-insets: 0 0 0 -1, 1 1 1 0; /* Collapses double 1px border between buttons */
+}
+
+.toggle-button.right-pill {
+    -fx-background-radius: 0 4px 4px 0, 0 3px 3px 0;
+    -fx-background-insets: 0 0 0 -1, 1 1 1 0;
+}
+/*******************************************************************************
+ * Hyperlink (Always Underlined, #2980b9 Link Color)
+ ******************************************************************************/
+.hyperlink,
+.hyperlink:visited,
+.hyperlink:hover,
+.hyperlink:focused,
+.hyperlink:armed,
+.hyperlink:pressed {
+    -fx-text-fill: -fx-link-color;
+    -fx-underline: true;
+    -fx-border-color: transparent;
+    -fx-padding: 2px 0;
+}
+
+.hyperlink .text,
+.hyperlink:visited .text,
+.hyperlink:hover .text,
+.hyperlink:focused .text,
+.hyperlink:armed .text,
+.hyperlink:pressed .text {
+    -fx-fill: -fx-link-color;
+    -fx-underline: true;
+}
+
+.hyperlink:disabled,
+.hyperlink:disabled .text {
+    -fx-text-fill: -fx-insensitive-fg-color;
+    -fx-fill: -fx-insensitive-fg-color;
+    -fx-underline: true;
+}
+/* Info Alert Icon */
+.alert.information.dialog-pane,
+.alert.information.dialog-pane:header .header-panel,
+.alert.information.dialog-pane:no-header .graphic-container {
+    -fx-graphic: url("ui-assets/dialogs_icons/info.png");
+}
+
+/* Warning Alert Icon */
+.alert.warning.dialog-pane,
+.alert.warning.dialog-pane:header .header-panel,
+.alert.warning.dialog-pane:no-header .graphic-container {
+    -fx-graphic: url("ui-assets/dialogs_icons/warning.png");
+}
+
+/* Error Alert Icon */
+.alert.error.dialog-pane,
+.alert.error.dialog-pane:header .header-panel,
+.alert.error.dialog-pane:no-header .graphic-container {
+    -fx-graphic: url("ui-assets/dialogs_icons/error.png");
+}
+
+/* Confirmation Alert Icon */
+.alert.confirmation.dialog-pane,
+.alert.confirmation.dialog-pane:header .header-panel,
+.alert.confirmation.dialog-pane:no-header .graphic-container {
+    -fx-graphic: url("ui-assets/dialogs_icons/question.png");
+}

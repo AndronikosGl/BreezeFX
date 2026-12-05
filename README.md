@@ -1,5 +1,17 @@
 # BreezeFX
-A complete implementation of the Breeze theme for JavaFX
+A complete implementation of the Breeze theme for JavaFX aiming to unify the expirience of java applications with the desktop.
+# How to use & functionality
+- Import `com.anglaro.breezefx.BreezeFX` on your App.java
+- Then simply call `scene.getStylesheets().add(BreezeFX.applyTheme());` after your loadFXML call
+- It automatically syncs to system's color scheme from the control center both (colors and dark mode)
+- It sucessfully themes most of javafx controls as needed.
+
+# Limitations of this library
+Unfortunately, rendering full checkboxes and radio buttons inside popup menu items is not phesable, thus it uses rendered pngs for both dark and light and all 10 color choices from settings.
+
+# Screenshots
+<img src="overview.png width="50%"></img>
+<img src="popup.png width="50%"></img>
 
 ## License & Attribution
 This project is licensed under the **GNU Lesser General Public License v2.1** (`LGPL-2.1`) — see the [LICENSE](LICENSE) file for details.

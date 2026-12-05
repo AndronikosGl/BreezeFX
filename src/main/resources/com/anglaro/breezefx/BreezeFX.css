@@ -1502,3 +1502,21 @@
 .alert.confirmation.dialog-pane:no-header .graphic-container {
     -fx-graphic: url("ui-assets/dialogs_icons/question.png");
 }
+/*******************************************************************************
+ * CustomColorDialog ("Custom Color..." Window)
+ ******************************************************************************/
+.custom-color-dialog {
+    -fx-background-color: -fx-theme-bg-color;
+}
+
+.custom-color-dialog .controls-pane .customcolor-controls-background {
+    -fx-background-color: -fx-borders-color, -fx-theme-bg-alternate;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 4px, 3px;
+    -fx-effect: null;
+}
+
+.custom-color-dialog .controls-pane #settings-pane .settings-label,
+.custom-color-dialog .controls-pane #settings-pane .settings-unit {
+    -fx-text-fill: -fx-theme-fg-color;
+}

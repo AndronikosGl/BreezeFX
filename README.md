@@ -12,17 +12,10 @@ Unfortunately, some advanced details like checkboxes/radiobuttons on popup menus
 # Trying a demo
 Download and run `demo.fxml` to try it out
 
-
-https://github.com/user-attachments/assets/be7009f6-bc18-407b-a509-2b65cf6d4559
-
-
-
-
-
 # Screenshots
 <img src="overview.png" width="80%" alt="BreezeFX Overview">
 <img src="menus.png" width="80%" alt="BreezeFX Popup">
-<img src="textfield.png" width="80%" alt="BreezeFX TextField">
+https://github.com/user-attachments/assets/be7009f6-bc18-407b-a509-2b65cf6d4559
 
 ## License & Attribution
 This project is licensed under the **GNU Lesser General Public License v2.1** (`LGPL-2.1`) — see the [LICENSE](LICENSE) file for details.

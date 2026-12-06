@@ -1,5 +1,5 @@
 # BreezeFX
-A complete implementation of the Breeze theme for JavaFX aiming to unify the expirience of java applications with the KDE Desktop.
+A complete implementation of the Breeze theme for JavaFX aiming to unify the expirience of java applications with the Plasma Desktop.
 # How to use & functionality
 - Import `com.anglaro.breezefx.BreezeFX` on your App.java
 - Then simply call `scene.getStylesheets().add(BreezeFX.applyTheme());` after your loadFXML call

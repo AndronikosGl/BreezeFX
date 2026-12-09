@@ -1,6 +1,6 @@
-<div align="center" padding-left="-20px" padding-right="-20px">
-    <img src="logo.png?" width="40%" alt="Logo">
-  <br>A complete implementation of the Breeze theme for JavaFX aiming to unify the expirience of java applications with the Plasma Desktop. <br><img src="https://img.shields.io/badge/Requires%3A-java%2021%2B-black?labelColor=orange&logo=openjdk&logoColor=white">
+<div align="center">
+    <img src="logo.png?" width="50%" alt="Logo">
+A complete implementation of the Breeze theme for JavaFX aiming to unify the expirience of java applications with the Plasma Desktop. <br><img src="https://img.shields.io/badge/Requires%3A-java%2021%2B-black?labelColor=orange&logo=openjdk&logoColor=white">
 </div>
 
 # How to use & functionality 

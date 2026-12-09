@@ -1,7 +1,7 @@
 <div align="center">
     <img src="logo.png?" width="50%" alt="Logo">
 <br>A complete implementation of the Breeze theme for JavaFX aiming to unify the expirience of java applications with the Plasma Desktop 
-    <img src="https://img.shields.io/badge/Requires%3A-maven%20compiler%2021+-black?labelColor=red&logo=apache%20maven&logoColor=white"> <img src="https://img.shields.io/badge/At%20least%3A-java%2017%2B-black?labelColor=orange&logo=openjdk&logoColor=white">
+    <br><img src="https://img.shields.io/badge/Requires%3A-maven%20compiler%2021+-black?labelColor=red&logo=apache%20maven&logoColor=white"> <img src="https://img.shields.io/badge/At%20least%3A-java%2017%2B-black?labelColor=orange&logo=openjdk&logoColor=white">
 </div>
 
 # How to use & functionality 

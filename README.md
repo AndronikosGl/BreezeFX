@@ -1,4 +1,4 @@
-# <img src="plogo2.png" width="40px"> BreezeFX  <img src="https://img.shields.io/badge/Requires%3A-java%2021%2B-black?labelColor=orange&logo=openjdk&logoColor=white">
+# <img src="plogo2.png" width="40px"> BreezeFX 
 A complete implementation of the Breeze theme for JavaFX aiming to unify the expirience of java applications with the Plasma Desktop. 
 # How to use & functionality
 - Import `com.anglaro.breezefx.BreezeFX` on your App.java
@@ -6,7 +6,7 @@ A complete implementation of the Breeze theme for JavaFX aiming to unify the exp
 - It automatically syncs to system's color scheme from the control center both (colors and dark mode)
 - It sucessfully themes most of javafx controls as needed.
 
-# Limitations of this library
+# Limitations of this library <img src="https://img.shields.io/badge/Requires%3A-java%2021%2B-black?labelColor=orange&logo=openjdk&logoColor=white">
 Unfortunately, some advanced details like checkboxes/radiobuttons on popup menus or even x tab button hover could not be rendered by css because of java's limitations thus, the library contains theese assets as pngs.
 
 # Trying a demo

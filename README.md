@@ -1,4 +1,4 @@
-# <img src="plogo2.png" width="40px"> BreezeFX 
+# <img src="logo.png" width="80px">
 A complete implementation of the Breeze theme for JavaFX aiming to unify the expirience of java applications with the Plasma Desktop. <img src="https://img.shields.io/badge/Requires%3A-java%2021%2B-black?labelColor=orange&logo=openjdk&logoColor=white">
 # How to use & functionality 
 - Import `com.anglaro.breezefx.BreezeFX` on your App.java

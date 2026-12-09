@@ -1,6 +1,6 @@
 <div align="center">
   <h1>
-    # <img src="logo.png" width="120px" alt="Logo">
+    <img src="logo.png" width="40%" alt="Logo">
   </h1>
 </div>
 

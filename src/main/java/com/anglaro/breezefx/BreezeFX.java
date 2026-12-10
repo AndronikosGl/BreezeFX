@@ -1,21 +1,30 @@
 package com.anglaro.breezefx;
 
+import java.util.function.Consumer;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.Base64;
+import java.nio.file.StandardCopyOption;
+import java.nio.file.StandardWatchEventKinds;
+import java.nio.file.WatchEvent;
+import java.nio.file.WatchKey;
+import java.nio.file.WatchService;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.lang.reflect.Method;
+import java.util.List;
 
 public class BreezeFX {
 
     // Maps your 10 ui-assets/checkbox_radio/<color>_<l|d> folder names to their representative RGB values
-        private static final Map<String, int[]> ACCENT_PALETTE = Map.of(
+    private static final Map<String, int[]> ACCENT_PALETTE = Map.of(
             "blue", new int[]{61, 174, 233},
             "cyan", new int[]{0, 188, 212},
             "gray", new int[]{127, 140, 141},
@@ -27,9 +36,140 @@ public class BreezeFX {
             "violet", new int[]{123, 113, 255},
             "yellow", new int[]{241, 196, 15}
     );
+    private static final List<Consumer<String>> LISTENERS = new CopyOnWriteArrayList<>();
+    private static volatile boolean watcherStarted = false;
+    private static volatile String currentStylesheetUrl;
 
+    /**
+     * Applies the theme immediately via callback and re-triggers whenever KDE
+     * changes.
+     */
+    private static void bind(Consumer<String> onThemeUpdated) {
+        if (currentStylesheetUrl == null) {
+            currentStylesheetUrl = getOrGenerateSharedCss();
+        }
+        onThemeUpdated.accept(currentStylesheetUrl);
 
-    public static String applyTheme() {
+        if (!LISTENERS.contains(onThemeUpdated)) {
+            LISTENERS.add(onThemeUpdated);
+        }
+        startWatcherIfNeeded();
+    }
+
+     /**
+     * Generates (or retrieves the cached) Breeze stylesheet matching the current
+     * KDE Plasma color scheme and returns its file URI.
+     *
+     * <p>Unlike {@link #apply(Object)}, this method does not automatically reload
+     * the stylesheet if the user changes desktop theme settings while the app is running.
+     *
+     * @return a {@code file:///...} URI string pointing to the generated CSS stylesheet
+     * @throws RuntimeException if the stylesheet cannot be read or written
+     */
+    public static String returnURI() {
+        if (currentStylesheetUrl == null) {
+            currentStylesheetUrl = getOrGenerateSharedCss();
+        }
+        return currentStylesheetUrl;
+    }
+
+    private static synchronized String getOrGenerateSharedCss() {
+        try {
+            Path kdePath = getKdeGlobalsPath();
+            Path sharedCss = getSharedCssPath();
+
+            // Multi-app efficiency: reuse existing CSS file if another app already generated it
+            if (Files.exists(sharedCss) && Files.exists(kdePath)) {
+                long kdeTime = Files.getLastModifiedTime(kdePath).toMillis();
+                long cssTime = Files.getLastModifiedTime(sharedCss).toMillis();
+                if (cssTime >= kdeTime) {
+                    return sharedCss.toUri().toString();
+                }
+            }
+
+            String css = buildCssString();
+
+            // Write atomically so a second app never reads a half-written file
+            Path tempFile = Files.createTempFile(sharedCss.getParent(), "breezefx-", ".tmp");
+            Files.writeString(tempFile, css, StandardCharsets.UTF_8);
+            Files.move(tempFile, sharedCss, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+
+            return sharedCss.toUri().toString();
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to generate BreezeFX stylesheet", e);
+        }
+    }
+
+    private static synchronized void startWatcherIfNeeded() {
+        if (watcherStarted) {
+            return;
+        }
+        watcherStarted = true;
+
+        Thread watcherThread = new Thread(() -> {
+            Path configDir = getKdeGlobalsPath().getParent();
+            if (configDir == null || !Files.exists(configDir)) {
+                return;
+            }
+
+            try (WatchService watchService = FileSystems.getDefault().newWatchService()) {
+                configDir.register(watchService,
+                        StandardWatchEventKinds.ENTRY_CREATE,
+                        StandardWatchEventKinds.ENTRY_MODIFY,
+                        StandardWatchEventKinds.ENTRY_DELETE);
+
+                while (!Thread.currentThread().isInterrupted()) {
+                    WatchKey key = watchService.take(); // 0% CPU sleep until ~/.config changes
+                    boolean kdeChanged = false;
+
+                    for (WatchEvent<?> event : key.pollEvents()) {
+                        Path changed = (Path) event.context();
+                        if (changed != null && "kdeglobals".equals(changed.toString())) {
+                            kdeChanged = true;
+                        }
+                    }
+                    key.reset();
+
+                    if (kdeChanged) {
+                        Thread.sleep(150); // Wait for KDE atomic save to complete
+
+                        String newUrl = getOrGenerateSharedCss();
+                        currentStylesheetUrl = newUrl;
+
+                        for (Consumer<String> listener : LISTENERS) {
+                            listener.accept(newUrl);
+                        }
+                    }
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } catch (IOException ignored) {
+            }
+        }, "BreezeFX-ThemeWatcher");
+
+        watcherThread.setDaemon(true);
+        watcherThread.start();
+    }
+
+    private static Path getKdeGlobalsPath() {
+        String configHome = System.getenv("XDG_CONFIG_HOME");
+        return (configHome != null && !configHome.isBlank())
+                ? Paths.get(configHome, "kdeglobals")
+                : Paths.get(System.getProperty("user.home"), ".config", "kdeglobals");
+    }
+
+    private static Path getSharedCssPath() {
+        String user = System.getProperty("user.name", "default").replaceAll("[^a-zA-Z0-9_-]", "_");
+        var codeSource = BreezeFX.class.getProtectionDomain().getCodeSource();
+        String sourceId = (codeSource != null && codeSource.getLocation() != null)
+                ? codeSource.getLocation().toString()
+                : "default";
+        String jarHash = Integer.toHexString(sourceId.hashCode());
+
+        return Paths.get(System.getProperty("java.io.tmpdir"), "breezefx-" + user + "-" + jarHash + ".css");
+    }
+
+    private static String buildCssString() {
         try {
             // 1. Load BreezeFX.css from the JAR resources
             String css;
@@ -197,8 +337,7 @@ public class BreezeFX {
             css = replaceDirectUrl(css, "ui-assets/dialogs_icons/question.png");
 
             // 10. Encode final CSS string to Base64 Data URI
-            String encodedCss = Base64.getEncoder().encodeToString(css.getBytes(StandardCharsets.UTF_8));
-            return "data:text/css;base64," + encodedCss;
+            return css;
 
         } catch (IOException e) {
             throw new RuntimeException("Failed to generate BreezeFX stylesheet", e);
@@ -309,4 +448,44 @@ public class BreezeFX {
         }
         return bestName;
     }
+
+    /**
+ * Applies native KDE Plasma Breeze theming (Light, Dark, and custom accent colors)
+ * to JavaFX applications, with automatic live-reloading when desktop theme settings change.
+ *
+ * <p>Example usage:
+ * <pre>{@code
+ * Scene scene = new Scene(root, 800, 600);
+ * BreezeFX.apply(scene);
+ * }</pre>
+ */
+    @SuppressWarnings("unchecked")
+    public static void apply(Object scene) {
+        try {
+            Class<?> platformClass = Class.forName("javafx.application.Platform");
+            Method runLater = platformClass.getMethod("runLater", Runnable.class);
+            Method getStylesheets = scene.getClass().getMethod("getStylesheets");
+
+            bind(url -> {
+                Runnable uiTask = () -> {
+                    try {
+                        List<String> stylesheets = (List<String>) getStylesheets.invoke(scene);
+                        stylesheets.removeIf(s -> s.contains("breezefx-"));
+                        stylesheets.add(url);
+                    } catch (Exception e) {
+                        throw new RuntimeException("Failed to swap BreezeFX stylesheet", e);
+                    }
+                };
+
+                try {
+                    runLater.invoke(null, uiTask);
+                } catch (Exception e) {
+                    throw new RuntimeException("Failed to dispatch BreezeFX update to JavaFX thread", e);
+                }
+            });
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalArgumentException("Expected a javafx.scene.Scene instance", e);
+        }
+    }
+
 }

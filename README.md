@@ -4,7 +4,7 @@ A complete implementation of the Breeze theme for JavaFX aiming to unify the exp
 - Import `com.anglaro.breezefx.BreezeFX` on your App.java
 - Then simply call `BreezeFX.apply(scene)` after your loadFXML call
 - It automatically syncs to system's color scheme from the control center both (colors and dark mode) at runtime
-- It sucessfully themes most of javafx controls as needed.
+- It sucessfully themes most of javafx controls as needed as well as KDE-icon alert dialogs and the color picker.
 - By calling `BreezeFX.returnURI()` Generates (or retrieves the cached) Breeze stylesheet matching the current KDE Plasma color scheme and returns its file URI. (It acts as a fallback that gets applied only on startup)
 
 # Limitations of this library 
